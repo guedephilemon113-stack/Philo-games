@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PHILO GAMES — une plateforme de jeux gratuits et de défis." />
+<title>PHILO GAMES — Joue et relève le défi</title>
+<style>
+:root{--bg:#070d1b;--panel:#101b32;--panel2:#142441;--blue:#2788ff;--cyan:#4dd7ff;--text:#f4f7ff;--muted:#a9b8d2;--line:#263958}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#12366a 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}header{position:sticky;top:0;z-index:5;background:#070d1beF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{max-width:1120px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:900;letter-spacing:1px;font-size:20px}.brand span{color:var(--cyan)}nav{display:flex;gap:18px}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:white}.wrap{max-width:1120px;margin:auto;padding:30px 22px 70px}.hero{padding:52px 30px;border:1px solid #28518a;border-radius:24px;background:linear-gradient(115deg,#10284c,#0d1730 65%,#101e3b);display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;overflow:hidden}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.04;margin:13px 0}.hero p{color:var(--muted);max-width:560px;line-height:1.7}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 0 30px #2788ff66)}.btn{border:0;border-radius:12px;background:linear-gradient(100deg,var(--blue),#2364d8);color:white;font-weight:800;padding:12px 18px;cursor:pointer}.btn.secondary{background:#1a2c49;border:1px solid #355276}.btn:focus,input:focus{outline:2px solid var(--cyan);outline-offset:2px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:38px 0 17px;gap:12px}.section-head h2{margin:0;font-size:25px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card,.gamebox{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px}.card .emoji{font-size:38px}.card h3{margin:12px 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.55;min-height:42px}.card button{margin-top:8px}.gamebox{margin-top:18px;display:none}.gamebox.active{display:block}.gamebox h3{margin-top:0}.game-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}input{background:#081326;border:1px solid #385276;border-radius:10px;padding:12px;color:white;max-width:100%;width:230px}.result{color:var(--cyan);font-weight:700;min-height:24px;margin-top:12px}.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(48px,75px));gap:9px;margin-top:14px}.tile{height:65px;border:1px solid #3c5d88;border-radius:12px;background:#0b1930;color:white;font-size:24px;cursor:pointer}.tile:disabled{opacity:1;background:#1b3a64}.quiz-options{display:flex;gap:8px;flex-wrap:wrap}.quiz-options button{background:#1a2c49;border:1px solid #355276;color:white;border-radius:10px;padding:10px 14px;cursor:pointer}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.stat{background:#0b1730;border:1px solid var(--line);border-radius:14px;padding:15px}.stat strong{display:block;font-size:22px;color:var(--cyan)}footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:13px}.notice{background:#241f13;border:1px solid #65512b;color:#f5dca6;padding:13px 15px;border-radius:12px;font-size:13px;line-height:1.55;margin-top:22px}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:10}.modal.show{display:grid}.modalbox{width:min(420px,100%);background:#101b32;border:1px solid var(--line);border-radius:18px;padding:22px}.modalbox input{display:block;width:100%;margin:10px 0}.profile{font-size:13px;color:var(--muted)}@media(max-width:750px){.hero{grid-template-columns:1fr;padding:34px 22px}.hero-art{font-size:70px}.grid{grid-template-columns:1fr}.nav{flex-wrap:wrap}nav{width:100%;justify-content:space-between;gap:8px}.stats{grid-template-columns:1fr 1fr}.wrap{padding-left:15px;padding-right:15px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<header><div class="nav"><div class="brand">PHILO <span>GAMES</span></div><nav><a href="#accueil">Accueil</a><a href="#jeux">Jeux gratuits</a><a href="#profil">Mon profil</a></nav><button class="btn secondary" id="accountBtn">Connexion</button></div></header>
+<main class="wrap">
+<section class="hero" id="accueil"><div><div class="eyebrow">Bienvenue dans l'univers du jeu</div><h1>Joue. Amuse-toi.<br><span style="color:var(--cyan)">Relève le défi.</span></h1><p>Découvre des mini-jeux gratuits, teste tes connaissances et amuse-toi à ton rythme. Aucun paiement n'est nécessaire pour jouer.</p><button class="btn" onclick="document.querySelector('#jeux').scrollIntoView({behavior:'smooth'})">Découvrir les jeux <span aria-hidden="true">→</span></button></div><div class="hero-art" aria-hidden="true">🎮</div></section>
+<div class="section-head" id="jeux"><div><div class="eyebrow">À toi de jouer</div><h2>Nos jeux gratuits</h2></div><span class="muted" id="gameCount">3 jeux disponibles</span></div>
+<section class="grid">
+<article class="card"><div class="emoji">🧠</div><h3>Quiz Challenge</h3><p>Réponds à des questions de culture générale et teste tes connaissances.</p><button class="btn" onclick="openGame('quiz')">Jouer gratuitement</button></article>
+<article class="card"><div class="emoji">🃏</div><h3>Jeu de mémoire</h3><p>Retrouve les paires identiques avec le moins de coups possible.</p><button class="btn" onclick="openGame('memory')">Jouer gratuitement</button></article>
+<article class="card"><div class="emoji">🔢</div><h3>Nombre mystère</h3><p>Devine le nombre secret entre 1 et 20 en un minimum d'essais.</p><button class="btn" onclick="openGame('guess')">Jouer gratuitement</button></article>
+</section>
+<section class="gamebox" id="quiz"><h3>🧠 Quiz Challenge</h3><p id="question">Chargement…</p><div class="quiz-options" id="answers"></div><div class="result" id="quizResult" aria-live="polite"></div><div class="game-actions"><button class="btn secondary" onclick="nextQuestion()">Question suivante</button><button class="btn secondary" onclick="closeGames()">Fermer</button></div></section>
+<section class="gamebox" id="memory"><h3>🃏 Jeu de mémoire</h3><p class="muted">Retourne les cartes et retrouve les 4 paires.</p><div class="memory-grid" id="memoryGrid"></div><div class="result" id="memoryResult" aria-live="polite"></div><div class="game-actions"><button class="btn secondary" onclick="startMemory()">Recommencer</button><button class="btn secondary" onclick="closeGames()">Fermer</button></div></section>
+<section class="gamebox" id="guess"><h3>🔢 Nombre mystère</h3><p>Je pense à un nombre entre 1 et 20. À toi de le trouver !</p><input id="guessInput" type="number" min="1" max="20" placeholder="Ton nombre"/><div class="game-actions"><button class="btn" onclick="checkGuess()">Valider</button><button class="btn secondary" onclick="resetGuess()">Nouvelle partie</button><button class="btn secondary" onclick="closeGames()">Fermer</button></div><div class="result" id="guessResult" aria-live="polite"></div></section>
+<section id="profil"><div class="section-head"><div><div class="eyebrow">Espace personnel</div><h2>Mon profil</h2></div></div><div class="gamebox active"><div id="profileText" class="profile">Tu joues actuellement en mode visiteur. Connecte-toi pour afficher ton nom sur cet appareil.</div><div class="stats"><div class="stat"><strong id="played">0</strong><span class="muted">Parties lancées</span></div><div class="stat"><strong id="points">0</strong><span class="muted">Points (session)</span></div><div class="stat"><strong id="best">–</strong><span class="muted">Total enregistré</span></div></div></div></section>
+<div class="notice"><strong>Jeux gratuits :</strong> connecte-toi pour enregistrer tes scores en ligne. Il n'y a ni dépôt, ni mise, ni retrait, ni gain en argent réel. Les jeux sont proposés pour le divertissement.</div>
+</main>
+<footer>© 2026 PHILO GAMES — Plateforme de divertissement gratuit. Jouez pour le plaisir.</footer>
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modalbox"><h3 id="loginTitle">Connexion</h3><p class="muted" id="loginHint">Connecte-toi pour enregistrer tes scores en ligne.</p><input id="playerName" maxlength="30" placeholder="Ton pseudo" style="display:none" autocomplete="nickname"/><input id="authEmail" type="email" placeholder="Email" autocomplete="email"/><input id="authPass" type="password" placeholder="Mot de passe (6 caractères min.)" autocomplete="current-password"/><div class="result" id="authMsg" aria-live="polite"></div><div class="game-actions"><button class="btn" id="authSubmit" onclick="submitAuth()">Se connecter</button><button class="btn secondary" onclick="closeModal()">Annuler</button></div><p class="muted" style="font-size:13px;margin-bottom:0"><a href="#" id="authToggle" onclick="toggleAuth();return false" style="color:var(--cyan)">Pas de compte ? Créer un compte</a></p></div></div>
+<script>
+const SUPABASE_URL='https://zpjknjmgmajbhwldofah.supabase.co',SUPABASE_KEY='sb_publishable_J36wPWsyEpwO5nF9vDAkNA_UrnyK9lX';
+const sb=window.supabase?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const $=id=>document.getElementById(id);let gamesPlayed=0,points=0,user=null,pseudo='',total=null,signup=false;
+function refresh(){
+ $('played').textContent=gamesPlayed;$('points').textContent=points;
+ $('best').textContent=user&&total!==null?total:'–';
+ $('profileText').textContent=user?`Bienvenue ${pseudo||user.email} ! Tes scores sont enregistrés en ligne.`:'Tu joues en mode visiteur. Connecte-toi pour enregistrer tes scores.';
+ $('accountBtn').textContent=user?(pseudo||'Mon compte'):'Connexion';
+}
+async function loadProfile(){
+ if(!sb||!user)return;
+ let {data:p}=await sb.from('profiles').select('pseudo').eq('id',user.id).maybeSingle();
+ let pending=null;try{pending=localStorage.getItem('pg_pending_pseudo')}catch(e){}
+ if(p&&!p.pseudo&&pending){await sb.from('profiles').update({pseudo:pending}).eq('id',user.id);p.pseudo=pending;try{localStorage.removeItem('pg_pending_pseudo')}catch(e){}}
+ pseudo=p&&p.pseudo||'';
+ let {data:sc}=await sb.from('scores').select('score').eq('user_id',user.id);
+ total=(sc||[]).reduce((a,r)=>a+r.score,0);refresh();
+}
+async function saveScore(game,score){
+ if(!sb||!user||score<=0)return;
+ const {error}=await sb.from('scores').insert({game,score});
+ if(!error){total=(total||0)+score;refresh();}
+}
+if(sb){
+ sb.auth.onAuthStateChange((_e,session)=>{user=session?session.user:null;if(!user){pseudo='';total=null;}refresh();if(user)setTimeout(loadProfile,0);});
+}
+function openGame(id){closeGames();$(id).classList.add('active');gamesPlayed++;refresh();if(id==='quiz')nextQuestion();if(id==='memory')startMemory();if(id==='guess')resetGuess();$(id).scrollIntoView({behavior:'smooth',block:'center'});}
+function closeGames(){['quiz','memory','guess'].forEach(id=>$(id).classList.remove('active'));}
+function setMode(){
+ $('playerName').style.display=signup?'block':'none';
+ $('loginTitle').textContent=signup?'Créer un compte':'Connexion';
+ $('authSubmit').textContent=signup?'Créer mon compte':'Se connecter';
+ $('authToggle').textContent=signup?'Déjà un compte ? Se connecter':'Pas de compte ? Créer un compte';
+ $('authPass').autocomplete=signup?'new-password':'current-password';$('authMsg').textContent='';
+}
+function toggleAuth(){signup=!signup;setMode();}
+$('accountBtn').onclick=async()=>{
+ if(user){if(confirm('Se déconnecter ?'))await sb.auth.signOut();return;}
+ signup=false;setMode();$('loginModal').classList.add('show');
+};
+function closeModal(){$('loginModal').classList.remove('show');}
+async function submitAuth(){
+ if(!sb){$('authMsg').textContent='Service indisponible. Réessaie plus tard.';return;}
+ const email=$('authEmail').value.trim(),pw=$('authPass').value,m=$('authMsg');
+ if(!email||pw.length<6){m.textContent='Email et mot de passe (6 caractères min.) requis.';return;}
+ $('authSubmit').disabled=true;m.textContent='…';
+ try{
+  if(signup){
+   const n=$('playerName').value.trim();
+   if(n.length<2||n.length>30){m.textContent='Pseudo : 2 à 30 caractères.';return;}
+   try{localStorage.setItem('pg_pending_pseudo',n)}catch(e){}
+   const {data,error}=await sb.auth.signUp({email,password:pw});
+   if(error){m.textContent=error.message;return;}
+   if(!data.session){m.textContent='Compte créé ! Vérifie ta boîte mail pour confirmer, puis connecte-toi.';return;}
+   closeModal();
+  }else{
+   const {error}=await sb.auth.signInWithPassword({email,password:pw});
+   if(error){m.textContent=error.message==='Invalid login credentials'?'Email ou mot de passe incorrect.':error.message;return;}
+   closeModal();
+  }
+ }finally{$('authSubmit').disabled=false;}
+}
+const qs=[{q:'Quelle est la capitale de la Côte d’Ivoire ?',a:['Abidjan','Yamoussoukro','Bouaké'],c:1},{q:'Combien font 7 × 8 ?',a:['54','56','64'],c:1},{q:'Quel animal est appelé le roi de la savane ?',a:['Lion','Zèbre','Girafe'],c:0},{q:'Quelle planète est surnommée la planète rouge ?',a:['Vénus','Mars','Jupiter'],c:1},{q:'Combien de côtés possède un hexagone ?',a:['5','6','8'],c:1}];let qi=0;
+function nextQuestion(){qi=Math.floor(Math.random()*qs.length);let q=qs[qi];$('question').textContent=q.q;$('quizResult').textContent='';$('answers').innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>{if(i===q.c){$('quizResult').textContent='Bonne réponse ! +10 points';points+=10;saveScore('quiz',10);}else{$('quizResult').textContent='Pas tout à fait. La bonne réponse était : '+q.a[q.c];}refresh();[...$('answers').children].forEach(x=>x.disabled=true);};$('answers').appendChild(b);});}
+let deck=[],first=null,lock=false,matches=0;function startMemory(){deck=['🐟','🐟','🐱','🐱','⚽','⚽','🌟','🌟'].sort(()=>Math.random()-.5);first=null;lock=false;matches=0;$('memoryResult').textContent='';$('memoryGrid').innerHTML='';deck.forEach((v,i)=>{let b=document.createElement('button');b.className='tile';b.textContent='?';b.dataset.value=v;b.onclick=()=>flip(b);$('memoryGrid').appendChild(b);});}
+function flip(b){if(lock||b.disabled||b===first)return;b.textContent=b.dataset.value;if(!first){first=b;return;}if(first.dataset.value===b.dataset.value){first.disabled=true;b.disabled=true;first=null;matches++;points+=5;refresh();if(matches===4){$('memoryResult').textContent='Bravo ! Toutes les paires sont trouvées. +20 points';saveScore('memory',20);}}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.textContent='?';b.textContent='?';lock=false;},700);}}
+let secret=0,tries=0,solved=false;function resetGuess(){secret=Math.floor(Math.random()*20)+1;tries=0;solved=false;$('guessInput').value='';$('guessResult').textContent='Nouvelle partie : trouve le nombre !';}function checkGuess(){if(solved)return;let n=Number($('guessInput').value);if(!Number.isInteger(n)||n<1||n>20){$('guessResult').textContent='Entre un nombre entier entre 1 et 20.';return;}tries++;if(n===secret){solved=true;$('guessResult').textContent=`Bravo ! Trouvé en ${tries} essai(s). +10 points`;points+=10;saveScore('guess',10);refresh();}else{$('guessResult').textContent=n<secret?'Essaie un nombre plus grand.':'Essaie un nombre plus petit.';}}
+refresh();
+</script>
+</body></html>
